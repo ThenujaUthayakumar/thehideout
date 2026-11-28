@@ -46,7 +46,7 @@ function getSettings(?string $key = null) {
 
 function getCategories(): array {
     try {
-        return db()->fetchAll("SELECT * FROM categories WHERE status = 'active' ORDER BY sort_order ASC");
+        return db()->fetchAll("SELECT * FROM categories WHERE website_status = 'active' ORDER BY sort_order ASC");
     } catch (Exception $e) {
         return [];
     }
@@ -59,7 +59,7 @@ function getActiveProducts(?int $categoryId = null): array {
         $sql = "SELECT p.*, c.name as category_name, c.slug as category_slug, c.icon as category_icon 
                 FROM products p 
                 JOIN categories c ON p.category_id = c.id 
-                WHERE p.status = 'active' AND c.status = 'active'";
+                WHERE p.status = 'active' AND c.status = 'active' AND c.website_status = 'active'";
         $params = [];
         if ($categoryId) {
             $sql .= " AND p.category_id = :cat_id";
@@ -80,7 +80,7 @@ function getFeaturedProducts(int $limit = 6): array {
             "SELECT p.*, c.name as category_name, c.icon as category_icon 
              FROM products p 
              JOIN categories c ON p.category_id = c.id 
-             WHERE p.status = 'active' AND c.status = 'active' 
+            WHERE p.status = 'active' AND c.status = 'active' AND c.website_status = 'active'
              ORDER BY RAND() 
              LIMIT :lim"
         );
