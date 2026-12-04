@@ -59,7 +59,7 @@ function getActiveProducts(?int $categoryId = null): array {
         $sql = "SELECT p.*, c.name as category_name, c.slug as category_slug, c.icon as category_icon 
                 FROM products p 
                 JOIN categories c ON p.category_id = c.id 
-                WHERE p.status = 'active' AND c.status = 'active' AND c.website_status = 'active'";
+                WHERE p.status = 'active' AND p.website_status = 'active' AND c.status = 'active' AND c.website_status = 'active'";
         $params = [];
         if ($categoryId) {
             $sql .= " AND p.category_id = :cat_id";
